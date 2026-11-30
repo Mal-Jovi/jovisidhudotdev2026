@@ -2,61 +2,96 @@
   font-family: var(--font-apolline);
   font-weight: 400;
   font-style: normal;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 0;
-  width: 80%;
-  gap: 2rem;
-  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: calc(100% - 2rem);
+  max-width: 72rem;
+  gap: 2rem 1rem;
+  flex: 0 0 auto;
 
-  h1 {
-    font-family: var(--font-dinosaur);
-    font-weight: 900;
-    font-style: italic;
-    font-size: 3rem;
-  }
   h3 {
+    margin: 0;
     font-family: inherit;
     font-weight: 400;
     font-style: normal;
-    font-size: 1.5rem;
+    font-size: 16px;
   }
 }
 
+.projects-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .projects-text {
-  align-items: flex-start;
-  width: 30%;
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid currentColor;
+  text-align: left;
+}
+
+.projects-section-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-aquavit);
+  font-weight: var(--fw-light);
+  font-size: 2rem;
+}
+
+.projects-section-title-right {
+  text-align: right;
+}
+
+.projects-heading {
+  grid-column: 1 / -1;
+  text-align: center;
 }
 
 .projects-title {
-  font-family: "dinosaur", sans-serif;
-  font-weight: 900;
-  font-style: italic;
+  margin-bottom: 0;
+  font-family: var(--font-aquavit);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 4rem;
 }
 
-.screen-grab-16-9 {
-  width: 50%; /* Takes up half the container width */
-  aspect-ratio: 16 / 9; /* Forces it into a widescreen shape */
-  object-fit: cover; /* Ensures the image fills that shape without stretching */
+.caption-text {
+  margin: 0;
+  font-family: var(--font-dinosaur);
+  font-size: 16px;
+  font-weight: var(--fw-regular);
+}
 
-  transform: scale(0.5);
+.project-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .project-images {
+  grid-column: 1 / -1;
+  justify-self: center;
   width: 70%;
-  background-color: #009726;
 }
 
 @media (max-width: 666px) {
   .projects-container {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
   }
-  .projects-text {
-    width: 90%;
+
+  .projects-section {
+    width: 100%;
   }
-  .projects-images {
-    width: 90%;
+
+  .projects-section + .projects-section {
+    margin-top: -1rem;
+  }
+
+  .project-images {
+    width: 100%;
   }
 }

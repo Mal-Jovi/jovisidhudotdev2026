@@ -16,6 +16,8 @@ function App() {
   const [loadPage, setLoadPage] = useState(false);
   const [selectedPage, setSelectedPage] = useState(location.pathname);
 
+  const resumeLink = "https://drive.google.com/file/d/1wEAFpRYKOIQR1C2oT6cB89DffxUgVSFs/view?usp=sharing"
+
   useEffect(() => {
     const pageLoadTimer = setTimeout(() => {
       setLoadPage(true);
@@ -49,7 +51,7 @@ function App() {
                   className="button"
                   onClick={() =>
                     window.open(
-                      "https://drive.google.com/file/d/1KJsmlP4RcrBLJ347IJ6BjA8x1PbVONXF/view?usp=share_link",
+                      resumeLink,
                       "_blank",
                       "noreferrer",
                     )
@@ -69,13 +71,15 @@ function App() {
           )}
         </header>
         {loadPage && (
-          <main>
+          <main
+            className={location.pathname === "/projects" ? "projects-main" : undefined}
+          >
             <Routes>
               <Route path="/" element={<AboutMe />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/aboutMe" element={<AboutMe />} />
             </Routes>
-            <Socials />
+            {location.pathname !== "/projects" && <Socials/>}
           </main>
         )}
       </div>

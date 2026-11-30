@@ -4,13 +4,13 @@
   flex: 0 1 auto;
   align-items: center;
   /* accounts for wave height, refactored to hard limit, overflow content crops */
-  height: 85vh;
+  height: 87.5vh;
   overflow: hidden;
 }
 
 main {
   width: 100%;
-  min-height: 0; /*prevents flex child overflowing the currently 85vh page-contents container height */
+  min-height: 0; /* Prevents the flex child from overflowing the page contents. */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,8 +34,19 @@ body {
   overflow-y: auto;
 }
 
-::-webkit-scrollbar {
+:not(.projects-main)::-webkit-scrollbar {
   display: none;
+}
+
+.pageContents:has(> .projects-main) {
+  height: 100vh;
+}
+
+main.projects-main {
+  overflow-y: auto;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding-bottom: 12.5vh;
 }
 
 body {
