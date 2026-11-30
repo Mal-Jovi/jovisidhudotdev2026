@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { Routes, Route, useMatch, useNavigate } from "react-router-dom";
 import "./css/base.css";
 import "./css/navigation.css";
 import joviLogo from "./assets/joviLogo3.png";
@@ -9,12 +9,18 @@ import Wave from "./components/wave";
 import Tooltip from "./components/tooltip";
 import Socials from "./components/socials";
 
+const projectsPath = "/projects";
+const aboutMePath = "/aboutMe";
+
 function App() {
   const navigate = useNavigate();
-  const location = useLocation();
+  const isProjects = useMatch(projectsPath) !== null;
+  const isAboutMe = useMatch(aboutMePath) !== null;
+  const isHome = useMatch("/") !== null;
 
   const [loadPage, setLoadPage] = useState(false);
-  const [selectedPage, setSelectedPage] = useState(location.pathname);
+
+  const resumeLink = "https://drive.google.com/file/d/1wEAFpRYKOIQR1C2oT6cB89DffxUgVSFs/view?usp=sharing"
 
   useEffect(() => {
     const pageLoadTimer = setTimeout(() => {
@@ -23,11 +29,6 @@ function App() {
 
     return () => clearTimeout(pageLoadTimer);
   }, []);
-
-  const changePage = (path) => {
-    setSelectedPage(path);
-    navigate(path);
-  };
 
   return (
     <>
@@ -38,8 +39,8 @@ function App() {
             <nav aria-label="navigation" className="navigation">
               <button
                 type="button"
-                className={`button ${selectedPage === "/projects" ? "active" : ""}`}
-                onClick={() => changePage("/projects")}
+                className={`button ${isProjects ? "active" : ""}`}
+                onClick={() => navigate(projectsPath)}
               >
                 projects
               </button>
@@ -49,7 +50,7 @@ function App() {
                   className="button"
                   onClick={() =>
                     window.open(
-                      "https://drive.google.com/file/d/1KJsmlP4RcrBLJ347IJ6BjA8x1PbVONXF/view?usp=share_link",
+                      resumeLink,
                       "_blank",
                       "noreferrer",
                     )
@@ -60,8 +61,8 @@ function App() {
               </Tooltip>
               <button
                 type="button"
-                className={`button ${selectedPage === "/aboutMe" || selectedPage === "/" ? "active" : ""}`}
-                onClick={() => changePage("/aboutMe")}
+                className={`button ${isAboutMe || isHome ? "active" : ""}`}
+                onClick={() => navigate(aboutMePath)}
               >
                 about me
               </button>
@@ -69,13 +70,13 @@ function App() {
           )}
         </header>
         {loadPage && (
-          <main>
+          <main className={isProjects ? "projects-main" : undefined}>
             <Routes>
               <Route path="/" element={<AboutMe />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/aboutMe" element={<AboutMe />} />
+              <Route path={projectsPath} element={<Projects />} />
+              <Route path={aboutMePath} element={<AboutMe />} />
             </Routes>
-            <Socials />
+            {!isProjects && <Socials />}
           </main>
         )}
       </div>
