@@ -8,14 +8,6 @@
   max-width: 72rem;
   gap: 2rem 1rem;
   flex: 0 0 auto;
-
-  h3 {
-    margin: 0;
-    font-family: inherit;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 16px;
-  }
 }
 
 .projects-section {
@@ -32,6 +24,15 @@
   padding: 1.25rem;
   border: 1px solid currentColor;
   text-align: left;
+  font-size: 16px;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 1lh;
+  }
 }
 
 .projects-section-title {
