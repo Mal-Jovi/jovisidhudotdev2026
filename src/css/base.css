@@ -3,8 +3,7 @@
   flex-direction: column;
   flex: 0 1 auto;
   align-items: center;
-  /* accounts for wave height, refactored to hard limit, overflow content crops */
-  height: 87.5vh;
+  height: 100vh;
   overflow: hidden;
 }
 
@@ -38,15 +37,10 @@ body {
   display: none;
 }
 
-.pageContents:has(> .projects-main) {
-  height: 100vh;
-}
-
 main.projects-main {
   overflow-y: auto;
   justify-content: flex-start;
   box-sizing: border-box;
-  padding-bottom: 12.5vh;
 }
 
 body {
