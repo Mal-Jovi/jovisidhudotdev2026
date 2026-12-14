@@ -2,9 +2,13 @@
   display: flex;
   flex-direction: column;
   flex: 0 1 auto;
+  justify-content: center;
   align-items: center;
   height: 100vh;
   overflow: hidden;
+  max-width: 1152px;
+  margin-inline: auto;
+  flex-wrap: wrap;
 }
 
 main {

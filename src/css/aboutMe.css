@@ -4,7 +4,7 @@
   font-style: normal;
   flex: 4;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   overflow-y: clip;
   padding: 2rem;
@@ -18,7 +18,7 @@
     font-family: inherit;
     font-weight: 400;
     font-style: normal;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
 }
 

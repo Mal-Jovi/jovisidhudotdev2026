@@ -11,23 +11,22 @@ const aboutMe = () => {
         ui/ux with a variety of modern tools, and most commonly with
         {"\u00A0\u00A0"}
         <span className="logoWrapper">
-          <img src={reactLogo} alt="Telus Logo" className="reactLogo" />
+          <img src={reactLogo} alt="React" className="reactLogo" />
         </span>
         {"\u00A0"}and{"\u00A0"}
         <span className="logoWrapper">
-          <img src={nextjsLogo} alt="Telus Logo" className="nextjsLogo" />
+          <img src={nextjsLogo} alt="Next.js" className="nextjsLogo" />
         </span>
         <br />
         <br />
         5+ years of experience at{"\u00A0\u00A0"}
         <span className="logoWrapper">
-          <img src={telusLogo} alt="Telus Logo" className="telusLogo" />
+          <img src={telusLogo} alt="TELUS" className="telusLogo" />
         </span>
         {"\u00A0\u00A0"}
         crafting ui/ux from scratch, building out connect micro-front ends,
-        maintaing common components, and more. I enjoy working with across the
-        design and development process, making scalable, inuitive and beautiful
-        user experiences.
+        maintaing common components, and more. I enjoy working across the design
+        and development process, making scalable, inuitive and beautiful UX.
         <br />
         <br />I am constantly building projects to explore my ideas and expand
         my experience with modern tools.

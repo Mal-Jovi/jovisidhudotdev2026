@@ -1,4 +1,5 @@
-import { Routes, Route, useMatch, useNavigate } from "react-router-dom";
+import { useId } from "react";
+import { Link, Routes, Route, useMatch } from "react-router-dom";
 import "./css/base.css";
 import "./css/navigation.css";
 import AboutMe from "./components/aboutMe";
@@ -10,10 +11,11 @@ const projectsPath = "/projects";
 const aboutMePath = "/aboutMe";
 
 function App() {
-  const navigate = useNavigate();
+  const resumeDescriptionId = useId();
   const isProjects = useMatch(projectsPath) !== null;
   const isAboutMe = useMatch(aboutMePath) !== null;
   const isHome = useMatch("/") !== null;
+  const isAboutMeCurrent = isAboutMe || isHome;
 
   const resumeLink =
     "https://drive.google.com/file/d/1wEAFpRYKOIQR1C2oT6cB89DffxUgVSFs/view?usp=sharing";
@@ -21,31 +23,40 @@ function App() {
   return (
     <div className="pageContents">
       <header className="header">
-        <h1 className="name-text">Jovi Sidhu</h1>
-        <nav aria-label="navigation" className="navigation">
-          <button
-            type="button"
+        <div className="title">
+          <h1 className="name-text">Jovi Sidhu</h1>
+          <p>Frontend Engineer</p>
+        </div>
+        <nav aria-label="Primary" className="navigation">
+          <Link
+            to={projectsPath}
             className={`button ${isProjects ? "active" : ""}`}
-            onClick={() => navigate(projectsPath)}
+            aria-current={isProjects ? "page" : undefined}
           >
             projects
-          </button>
-          <Tooltip text="pdf on gdrive link" showArrow>
-            <button
-              type="button"
+          </Link>
+          <Tooltip
+            id={resumeDescriptionId}
+            text="PDF on Google Drive (opens in a new tab)"
+            showArrow
+          >
+            <a
+              href={resumeLink}
+              target="_blank"
+              rel="noreferrer"
               className="button"
-              onClick={() => window.open(resumeLink, "_blank", "noreferrer")}
+              aria-describedby={resumeDescriptionId}
             >
               resume
-            </button>
+            </a>
           </Tooltip>
-          <button
-            type="button"
-            className={`button ${isAboutMe || isHome ? "active" : ""}`}
-            onClick={() => navigate(aboutMePath)}
+          <Link
+            to={aboutMePath}
+            className={`button ${isAboutMeCurrent ? "active" : ""}`}
+            aria-current={isAboutMeCurrent ? "page" : undefined}
           >
             about me
-          </button>
+          </Link>
         </nav>
       </header>
       <main className={isProjects ? "projects-main" : undefined}>

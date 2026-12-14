@@ -1,10 +1,45 @@
-.header {
+/* .header {
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: 1rem;
   flex-shrink: 0;
   width: 100%;
+} */
+
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 1rem;
+  flex-shrink: 0;
+  width: 100%;
+  align-items: baseline;
+  margin-top: 6rem;
+
+  p {
+    font-family: var(--font-aquavit);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.5rem;
+  }
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0px 100px 50px 50px;
+}
+
+.title > h1,
+.title > p {
+  margin-block: 0;
+}
+
+.title > p {
+  margin-block: 0;
+  margin-block-start: -15px;
 }
 
 .navigation {
@@ -19,13 +54,12 @@
 }
 
 .name-text {
-  font-family: var(--font-caesura);
-  font-weight: var(--fw-bold);
+  font-family: var(--font-bogart);
+  font-weight: var(--fw-medium);
   font-style: normal;
   font-size: clamp(2rem, 10vw, 100px);
-  margin-block: 0;
-  margin-inline: 50px 100px;
   white-space: nowrap;
+  line-height: 1;
 }
 
 .button {
@@ -33,7 +67,8 @@
   font-weight: var(--fw-regular);
   font-style: normal;
   font-size: clamp(1rem, calc(1rem + 2vw), 1.8rem);
-  color: inherit;
+  color: #585656;
+  text-decoration: none;
   -webkit-appearance: none;
   appearance: none;
   border: none;
@@ -70,6 +105,7 @@
   left: 50%;
   transform: translateX(-50%) translateY(4px) scale(0.95);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   white-space: nowrap;
 
@@ -100,8 +136,10 @@
   flex-shrink: 0;
 }
 
-.tooltip-wrapper:hover .tooltip-text {
+.tooltip-wrapper:hover .tooltip-text,
+.tooltip-wrapper:focus-within .tooltip-text {
   opacity: 1;
+  visibility: visible;
   transform: translateX(-50%) translateY(0) scale(1);
 }
 
@@ -109,17 +147,13 @@
   .button {
     font-size: 1.25rem;
   }
-
-  .logo {
-    width: 150px;
-  }
 }
 
 @media (max-width: 666px) {
-  .header {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  .title > p {
+    margin-block: 0;
+    margin-block-start: -5px;
+    font-size: 1.25rem;
   }
 
   .name-text {
@@ -127,16 +161,10 @@
   }
 
   .button {
-    font-size: 1.1rem;
+    font-size: 1.5rem;
   }
 
   .navigation {
     gap: 0.5rem;
-  }
-
-  .logo {
-    margin: 1.5rem 0 0 0;
-    justify-self: center;
-    width: 115px;
   }
 }

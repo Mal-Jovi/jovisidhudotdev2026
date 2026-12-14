@@ -12,18 +12,19 @@ const projects = () => {
         <h2 className="projects-section-title">project overview</h2>
         <div className="projects-text">
           <p>
+            Noryo is a cross-platform desktop app that uses Next.js for the
+            interface and Tauri for the desktop shell. It provides day-to-day
+            hospital clinic information all in one place and built for
+          </p>
+          <p>
             Noryo helps hospital clinics organize and access patient records,
             appointments, and medication information to support research and
             patient care.
           </p>
+
           <p>
-            Noryo is a cross-platform desktop app that uses Next.js for the
-            interface and Tauri for the desktop shell.
-          </p>
-          <p>
-            The backend runs on Bun and uses Apollo Server to expose a GraphQL
-            API. Prisma handles queries and schema migrations for the MySQL
-            database.
+            The backend uses an Apollo Server to expose a GraphQL API. Prisma
+            handles queries and schema migrations for the MySQL database.
           </p>
         </div>
       </section>
@@ -56,7 +57,7 @@ const projects = () => {
         <img
           className="project-screenshot"
           src={noryoAppScreenshot}
-          alt="Noryo application screenshot"
+          alt="Noryo Patients screen showing a searchable table of patient records, conditions, allergies, and medications"
         />
       </div>
     </div>
