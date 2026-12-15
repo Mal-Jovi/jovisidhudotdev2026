@@ -28,6 +28,12 @@ main {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .page-fade-in {
+    animation: fadeIn 0.5s ease-in;
+  }
+}
+
 /* Disable scrollbars */
 html,
 body {
@@ -41,9 +47,21 @@ body {
 
 main.projects-main {
   overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
   justify-content: flex-start;
   box-sizing: border-box;
-  mask-image: linear-gradient(to bottom, transparent, black min(1.5rem, 15%));
+}
+
+.pageContents:not(.projects-index) main.projects-main::before {
+  content: "";
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  align-self: stretch;
+  flex: 0 0 1.5rem;
+  margin-block-end: -1.5rem;
+  background: linear-gradient(to bottom, Canvas, transparent);
+  pointer-events: none;
 }
 
 body {

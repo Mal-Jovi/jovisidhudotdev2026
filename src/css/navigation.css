@@ -1,4 +1,6 @@
 .header {
+  --header-top-gap: calc(6rem - 25px);
+
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -6,7 +8,7 @@
   flex-shrink: 0;
   max-width: 63rem;
   align-items: baseline;
-  margin-top: 6rem;
+  margin-top: var(--header-top-gap);
 
   p {
     font-family: var(--font-aquavit);
@@ -34,6 +36,8 @@
 }
 
 .navigation {
+  position: relative;
+  z-index: 2;
   width: 100%;
   display: flex;
   align-items: center;
@@ -92,9 +96,9 @@
 
 .tooltip-text {
   position: absolute;
-  bottom: calc(100% + 4px);
+  top: calc(100% + 4px);
   left: 50%;
-  transform: translateX(-50%) translateY(4px) scale(0.95);
+  transform: translateX(-50%) translateY(-4px) scale(0.95);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -154,6 +158,10 @@
 }
 
 @media (max-width: 666px) {
+  .header {
+    margin-top: calc(var(--header-top-gap) * 2 / 3);
+  }
+
   .title > p {
     margin-block: 0;
     margin-block-start: -5px;

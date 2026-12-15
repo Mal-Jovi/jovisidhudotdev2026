@@ -3,7 +3,10 @@ import { Link, Routes, Route, useMatch } from "react-router-dom";
 import "./css/base.css";
 import "./css/navigation.css";
 import AboutMe from "./components/aboutMe";
-import Projects from "./components/projects";
+import Codex from "./components/projectPages/codex";
+import Dashes from "./components/projectPages/dashes";
+import ProjectsLayout from "./components/projectPages/projectsLayout";
+import Noryo from "./components/projectPages/noryo";
 import Tooltip from "./components/tooltip";
 import Socials from "./components/socials";
 
@@ -12,16 +15,18 @@ const aboutMePath = "/aboutMe";
 
 function App() {
   const resumeDescriptionId = useId();
-  const isProjects = useMatch(projectsPath) !== null;
+  const isProjects = useMatch(`${projectsPath}/*`) !== null;
+  const isProjectsIndex = useMatch(projectsPath) !== null;
   const isAboutMe = useMatch(aboutMePath) !== null;
   const isHome = useMatch("/") !== null;
   const isAboutMeCurrent = isAboutMe || isHome;
+  const aboutMainClass = isAboutMeCurrent ? "page-fade-in" : undefined;
 
   const resumeLink =
     "https://drive.google.com/file/d/1wEAFpRYKOIQR1C2oT6cB89DffxUgVSFs/view?usp=sharing";
 
   return (
-    <div className="pageContents">
+    <div className={`pageContents${isProjectsIndex ? " projects-index" : ""}`}>
       <header className="header">
         <div className="title">
           <h1 className="name-text">Jovi Sidhu</h1>
@@ -31,13 +36,13 @@ function App() {
           <Link
             to={projectsPath}
             className={`button ${isProjects ? "active" : ""}`}
-            aria-current={isProjects ? "page" : undefined}
+            aria-current={isProjectsIndex ? "page" : undefined}
           >
             projects
           </Link>
           <Tooltip
             id={resumeDescriptionId}
-            text="PDF on Google Drive (opens in a new tab)"
+            text="PDF on Google Drive"
             showArrow
           >
             <a
@@ -59,10 +64,14 @@ function App() {
           </Link>
         </nav>
       </header>
-      <main className={isProjects ? "projects-main" : undefined}>
+      <main className={isProjects ? "projects-main" : aboutMainClass}>
         <Routes>
           <Route path="/" element={<AboutMe />} />
-          <Route path={projectsPath} element={<Projects />} />
+          <Route path={projectsPath} element={<ProjectsLayout />}>
+            <Route path="noryo" element={<Noryo />} />
+            <Route path="dashes" element={<Dashes />} />
+            <Route path="codex" element={<Codex />} />
+          </Route>
           <Route path={aboutMePath} element={<AboutMe />} />
         </Routes>
         {!isProjects && <Socials />}
