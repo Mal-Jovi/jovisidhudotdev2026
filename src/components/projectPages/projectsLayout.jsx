@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { NavLink, Outlet, useMatch } from "react-router-dom";
 import ProjectScrollIndicator from "./projectScrollIndicator";
 import "../../css/projects.css";
@@ -25,6 +25,7 @@ const projects = Object.values(projectGroups).flat();
 
 export default function ProjectsLayout() {
   const contentRef = useRef(null);
+  const projectTitleId = useId();
   const match = useMatch("/projects/:project");
   const projectPath = match?.params.project.toLowerCase();
   const project = projects.find(({ path }) => path === projectPath);
@@ -35,7 +36,10 @@ export default function ProjectsLayout() {
         <ProjectScrollIndicator key={project.path} contentRef={contentRef} />
       )}
       <div className="projects-container" ref={contentRef}>
-        <nav className="project-directory page-fade-in" aria-label="Projects">
+        <nav
+          className="project-directory page-fade-in"
+          aria-label="Project directory"
+        >
           {Object.entries(projectGroups).map(([group, entries]) => (
             <div key={group}>
               <h2 className="project-group-title">{group}</h2>
@@ -53,14 +57,16 @@ export default function ProjectsLayout() {
         </nav>
         {project && (
           <header className="projects-heading page-fade-in" key={project.path}>
-            <h2 className="projects-title">{project.title}</h2>
+            <h2 className="projects-title" id={projectTitleId}>
+              {project.title}
+            </h2>
             {project.type && <p className="caption-text">{project.type}</p>}
             {project.dates && (
               <p className="caption-text caption-text-muted">{project.dates}</p>
             )}
           </header>
         )}
-        <Outlet />
+        <Outlet context={projectTitleId} />
       </div>
     </>
   );

@@ -36,7 +36,9 @@ function App() {
           <Link
             to={projectsPath}
             className={`button ${isProjects ? "active" : ""}`}
-            aria-current={isProjectsIndex ? "page" : undefined}
+            aria-current={
+              isProjectsIndex ? "page" : isProjects ? "location" : undefined
+            }
           >
             projects
           </Link>

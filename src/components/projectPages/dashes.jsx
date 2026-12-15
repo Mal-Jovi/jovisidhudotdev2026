@@ -1,10 +1,13 @@
+import { useOutletContext } from "react-router-dom";
 import ProjectTechnologies from "./projectTechnologies";
 
 export default function Dashes() {
+  const projectTitleId = useOutletContext();
+
   return (
-    <article className="project-content">
+    <article className="project-content" aria-labelledby={projectTitleId}>
       <section className="projects-section">
-        <h2 className="projects-section-title">project overview</h2>
+        <h3 className="projects-section-title">project overview</h3>
         <div className="projects-text">
           <p>
             Dashes is a multi-purpose inventory tracking app for iPhone and Mac
@@ -21,9 +24,9 @@ export default function Dashes() {
         </div>
       </section>
       <section className="projects-section">
-        <h2 className="projects-section-title projects-section-title-right">
+        <h3 className="projects-section-title projects-section-title-right">
           why I built it
-        </h2>
+        </h3>
         <div className="projects-text">
           <p>
             A friend needed a way to keep track of several medical supplies. I
@@ -79,7 +82,8 @@ function DashesScreenshots() {
     macWidth,
     macHeight,
   } = screenshots[compact ? "compact" : "regular"];
-  const description = `${compact ? "compact " : ""}${appearance} mode`;
+  const layout = compact ? "compact list" : "grid";
+  const description = `with a ${layout} in ${appearance} mode, quantity controls, and low-stock and out-of-stock warnings`;
 
   return (
     <section className="dashes-screenshots" aria-label="Dashes screenshots">
@@ -136,7 +140,7 @@ function DashesScreenshots() {
             width={macWidth}
             height={macHeight}
             loading="lazy"
-            alt={`Dashes inventory on Mac in ${description}`}
+            alt={`Dashes Workshop inventory on Mac ${description}`}
           />
         </figure>
         <figure>
@@ -147,7 +151,7 @@ function DashesScreenshots() {
             width={1206}
             height={2622}
             loading="lazy"
-            alt={`Dashes inventory on iPhone in ${description}`}
+            alt={`Dashes Workshop inventory on iPhone ${description}`}
           />
         </figure>
       </div>

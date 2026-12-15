@@ -4,7 +4,7 @@ import githubLogo from "../assets/githubLogo.svg";
 
 const Socials = () => {
   return (
-    <div className="socials">
+    <nav className="socials" aria-label="Social profiles">
       <a
         href="https://www.linkedin.com/in/jovi-sidhu/"
         target="_blank"
@@ -21,7 +21,7 @@ const Socials = () => {
       >
         <img src={githubLogo} alt="" className="favicon" />
       </a>
-    </div>
+    </nav>
   );
 };
 

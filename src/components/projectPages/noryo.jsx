@@ -1,11 +1,14 @@
+import { useOutletContext } from "react-router-dom";
 import noryoAppScreenshot from "../../assets/noryoAppScreenshot.png";
 import ProjectTechnologies from "./projectTechnologies";
 
 export default function Noryo() {
+  const projectTitleId = useOutletContext();
+
   return (
-    <article className="project-content">
+    <article className="project-content" aria-labelledby={projectTitleId}>
       <section className="projects-section">
-        <h2 className="projects-section-title">project overview</h2>
+        <h3 className="projects-section-title">project overview</h3>
         <div className="projects-text">
           <p>
             Noryo is a cross-platform desktop app that uses Next.js for the
@@ -28,9 +31,9 @@ export default function Noryo() {
         </div>
       </section>
       <section className="projects-section">
-        <h2 className="projects-section-title projects-section-title-right">
+        <h3 className="projects-section-title projects-section-title-right">
           why I built it
-        </h2>
+        </h3>
         <div className="projects-text">
           <p>
             Day-to-day clinic information and associations between medical
