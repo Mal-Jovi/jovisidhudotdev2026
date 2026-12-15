@@ -6,9 +6,7 @@
   align-items: center;
   height: 100vh;
   overflow: hidden;
-  max-width: 1152px;
   margin-inline: auto;
-  flex-wrap: wrap;
 }
 
 main {
@@ -16,7 +14,7 @@ main {
   min-height: 0; /* Prevents the flex child from overflowing the page contents. */
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-direction: column;
   flex: 1;
 }
@@ -45,6 +43,7 @@ main.projects-main {
   overflow-y: auto;
   justify-content: flex-start;
   box-sizing: border-box;
+  mask-image: linear-gradient(to bottom, transparent, black min(1.5rem, 15%));
 }
 
 body {
