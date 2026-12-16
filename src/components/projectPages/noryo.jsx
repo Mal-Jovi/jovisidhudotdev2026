@@ -6,7 +6,10 @@ export default function Noryo() {
   const projectTitleId = useOutletContext();
 
   return (
-    <article className="project-content" aria-labelledby={projectTitleId}>
+    <article
+      className="project-content page-fade-in"
+      aria-labelledby={projectTitleId}
+    >
       <section className="projects-section">
         <h3 className="projects-section-title">project overview</h3>
         <div className="projects-text">
