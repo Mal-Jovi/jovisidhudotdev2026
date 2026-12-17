@@ -23,7 +23,7 @@ function App() {
   const aboutMainClass = isAboutMeCurrent ? "page-fade-in" : undefined;
 
   const resumeLink =
-    "https://drive.google.com/file/d/1wEAFpRYKOIQR1C2oT6cB89DffxUgVSFs/view?usp=sharing";
+    "https://drive.google.com/file/d/1pAf5X_ptLDFz9aguG4zEytq653lMN5R6/view?usp=sharing";
 
   return (
     <div className={`pageContents${isProjectsIndex ? " projects-index" : ""}`}>
