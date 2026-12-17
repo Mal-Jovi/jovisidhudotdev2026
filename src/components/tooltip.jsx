@@ -1,7 +1,7 @@
-const Tooltip = ({ children, text, showArrow = false }) => {
+const Tooltip = ({ children, id, text, showArrow = false }) => {
   return (
     <div className="tooltip-wrapper">
-      <span className="tooltip-text">
+      <span id={id} role="tooltip" className="tooltip-text">
         {text}
         {showArrow && (
           <svg

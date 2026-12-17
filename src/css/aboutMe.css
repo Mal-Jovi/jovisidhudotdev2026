@@ -2,23 +2,21 @@
   font-family: var(--font-apolline);
   font-weight: 400;
   font-style: normal;
-  flex: 4;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  overflow-y: auto; /* keeps content from pushing past the social links */
+  overflow-y: clip;
   padding: 2rem;
   width: 90%;
   max-width: 720px;
-  min-height: 0;
   margin-left: auto;
   margin-right: auto;
 
-  h1 {
+  p {
     font-family: inherit;
     font-weight: 400;
     font-style: normal;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
 }
 
@@ -62,6 +60,7 @@
 
 @media (max-width: 666px) {
   .about-me {
+    overflow-y: auto;
     max-width: 90%;
     padding-inline: 1.5rem;
 

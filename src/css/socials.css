@@ -3,6 +3,10 @@
   padding: 1rem 0;
 }
 
+.socials a {
+  display: inline-block;
+}
+
 .favicon {
   width: 2.5rem;
   height: 2.5rem;

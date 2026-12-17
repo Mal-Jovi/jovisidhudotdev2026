@@ -1,11 +1,12 @@
-import { useState, useEffect } from "react";
-import { Routes, Route, useMatch, useNavigate } from "react-router-dom";
+import { useId } from "react";
+import { Link, Routes, Route, useMatch } from "react-router-dom";
 import "./css/base.css";
 import "./css/navigation.css";
-import joviLogo from "./assets/joviLogo3.png";
 import AboutMe from "./components/aboutMe";
-import Projects from "./components/projects";
-import Wave from "./components/wave";
+import Codex from "./components/projectPages/codex";
+import Dashes from "./components/projectPages/dashes";
+import ProjectsLayout from "./components/projectPages/projectsLayout";
+import Noryo from "./components/projectPages/noryo";
 import Tooltip from "./components/tooltip";
 import Socials from "./components/socials";
 
@@ -13,75 +14,71 @@ const projectsPath = "/projects";
 const aboutMePath = "/aboutMe";
 
 function App() {
-  const navigate = useNavigate();
-  const isProjects = useMatch(projectsPath) !== null;
+  const resumeDescriptionId = useId();
+  const isProjects = useMatch(`${projectsPath}/*`) !== null;
+  const isProjectsIndex = useMatch(projectsPath) !== null;
   const isAboutMe = useMatch(aboutMePath) !== null;
   const isHome = useMatch("/") !== null;
+  const isAboutMeCurrent = isAboutMe || isHome;
+  const aboutMainClass = isAboutMeCurrent ? "page-fade-in" : undefined;
 
-  const [loadPage, setLoadPage] = useState(false);
-
-  const resumeLink = "https://drive.google.com/file/d/1wEAFpRYKOIQR1C2oT6cB89DffxUgVSFs/view?usp=sharing"
-
-  useEffect(() => {
-    const pageLoadTimer = setTimeout(() => {
-      setLoadPage(true);
-    }, 800);
-
-    return () => clearTimeout(pageLoadTimer);
-  }, []);
+  const resumeLink =
+    "https://drive.google.com/file/d/1pAf5X_ptLDFz9aguG4zEytq653lMN5R6/view?usp=sharing";
 
   return (
-    <>
-      <div className="pageContents">
-        <header className="side">
-          <img src={joviLogo} className="logo" alt="" />
-          {loadPage && (
-            <nav aria-label="navigation" className="navigation">
-              <button
-                type="button"
-                className={`button ${isProjects ? "active" : ""}`}
-                onClick={() => navigate(projectsPath)}
-              >
-                projects
-              </button>
-              <Tooltip text="pdf on gdrive link" showArrow>
-                <button
-                  type="button"
-                  className="button"
-                  onClick={() =>
-                    window.open(
-                      resumeLink,
-                      "_blank",
-                      "noreferrer",
-                    )
-                  }
-                >
-                  resume
-                </button>
-              </Tooltip>
-              <button
-                type="button"
-                className={`button ${isAboutMe || isHome ? "active" : ""}`}
-                onClick={() => navigate(aboutMePath)}
-              >
-                about me
-              </button>
-            </nav>
-          )}
-        </header>
-        {loadPage && (
-          <main className={isProjects ? "projects-main" : undefined}>
-            <Routes>
-              <Route path="/" element={<AboutMe />} />
-              <Route path={projectsPath} element={<Projects />} />
-              <Route path={aboutMePath} element={<AboutMe />} />
-            </Routes>
-            {!isProjects && <Socials />}
-          </main>
-        )}
-      </div>
-      {loadPage && <Wave />}
-    </>
+    <div className={`pageContents${isProjectsIndex ? " projects-index" : ""}`}>
+      <header className="header">
+        <div className="title">
+          <h1 className="name-text">Jovi Sidhu</h1>
+          <p>Frontend Engineer</p>
+        </div>
+        <nav aria-label="Primary" className="navigation">
+          <Link
+            to={projectsPath}
+            className={`button ${isProjects ? "active" : ""}`}
+            aria-current={
+              isProjectsIndex ? "page" : isProjects ? "location" : undefined
+            }
+          >
+            projects
+          </Link>
+          <Tooltip
+            id={resumeDescriptionId}
+            text="PDF on Google Drive"
+            showArrow
+          >
+            <a
+              href={resumeLink}
+              target="_blank"
+              rel="noreferrer"
+              className="button"
+              aria-describedby={resumeDescriptionId}
+            >
+              resume
+            </a>
+          </Tooltip>
+          <Link
+            to={aboutMePath}
+            className={`button ${isAboutMeCurrent ? "active" : ""}`}
+            aria-current={isAboutMeCurrent ? "page" : undefined}
+          >
+            about me
+          </Link>
+        </nav>
+      </header>
+      <main className={isProjects ? "projects-main" : aboutMainClass}>
+        <Routes>
+          <Route path="/" element={<AboutMe />} />
+          <Route path={projectsPath} element={<ProjectsLayout />}>
+            <Route path="noryo" element={<Noryo />} />
+            <Route path="dashes" element={<Dashes />} />
+            <Route path="codex" element={<Codex />} />
+          </Route>
+          <Route path={aboutMePath} element={<AboutMe />} />
+        </Routes>
+        {!isProjects && <Socials />}
+      </main>
+    </div>
   );
 }
 

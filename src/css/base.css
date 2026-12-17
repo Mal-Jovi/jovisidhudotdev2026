@@ -2,10 +2,11 @@
   display: flex;
   flex-direction: column;
   flex: 0 1 auto;
+  justify-content: center;
   align-items: center;
-  /* accounts for wave height, refactored to hard limit, overflow content crops */
-  height: 87.5vh;
+  height: 100vh;
   overflow: hidden;
+  margin-inline: auto;
 }
 
 main {
@@ -13,7 +14,7 @@ main {
   min-height: 0; /* Prevents the flex child from overflowing the page contents. */
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-direction: column;
   flex: 1;
 }
@@ -24,6 +25,12 @@ main {
   }
   to {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-fade-in {
+    animation: fadeIn 0.5s ease-in;
   }
 }
 
@@ -38,15 +45,23 @@ body {
   display: none;
 }
 
-.pageContents:has(> .projects-main) {
-  height: 100vh;
-}
-
 main.projects-main {
   overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
   justify-content: flex-start;
   box-sizing: border-box;
-  padding-bottom: 12.5vh;
+}
+
+.pageContents:not(.projects-index) main.projects-main::before {
+  content: "";
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  align-self: stretch;
+  flex: 0 0 1.5rem;
+  margin-block-end: -1.5rem;
+  background: linear-gradient(to bottom, Canvas, transparent);
+  pointer-events: none;
 }
 
 body {
